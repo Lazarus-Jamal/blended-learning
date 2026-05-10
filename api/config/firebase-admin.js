@@ -1,11 +1,21 @@
 const admin = require('firebase-admin');
 
-// In production, you should use a service account key file
-// For now, we'll initialize with default credentials if available
-// or a placeholder logic
-const serviceAccount = require('./blended-learning-89dc5-firebase-adminsdk-fbsvc-38e6ebe70e.json');
+// Configuration Firebase Admin
+let serviceAccount;
 
-if (!admin.apps.length) {
+if (process.env.FIREBASE_CONFIG) {
+  // En production (LWS), on lit la config depuis une variable d'environnement
+  serviceAccount = JSON.parse(process.env.FIREBASE_CONFIG);
+} else {
+  // En local, on utilise le fichier JSON
+  try {
+    serviceAccount = require('./blended-learning-89dc5-firebase-adminsdk-fbsvc-38e6ebe70e.json');
+  } catch (e) {
+    console.warn("Fichier service account absent, assurez-vous que FIREBASE_CONFIG est définie.");
+  }
+}
+
+if (!admin.apps.length && serviceAccount) {
   try {
     admin.initializeApp({
       credential: admin.credential.cert(serviceAccount)

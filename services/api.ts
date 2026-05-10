@@ -3,7 +3,7 @@ import { getAuth } from 'firebase/auth';
 // Adresse du serveur API — ajustez selon votre environnement
 // Sur Android Emulator : 10.0.2.2 (pointe vers localhost de la machine hôte)
 // Sur appareil physique : mettez l'IP locale de votre PC (ex: 192.168.1.x)
-const API_BASE = 'http://192.168.1.115:3000';
+const API_BASE = 'https://www.blended-learning.salaamungroup.com';
 
 // ─── Récupérer le token du user connecté ─────────────────────────────────────
 

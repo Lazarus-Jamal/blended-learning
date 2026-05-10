@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Blended-Learning",
-    "slug": "blended-learning",
+    "slug": "blended-learning-final",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -22,7 +22,8 @@
         "backgroundColor": "#2D5A27"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.lazarus_jamal.blendedlearningfinal"
     },
     "web": {
       "bundler": "metro",
@@ -34,6 +35,12 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "b94d7d5e-ed38-435f-b34d-8e2a4f58e6be"
+      }
     }
   }
 }
