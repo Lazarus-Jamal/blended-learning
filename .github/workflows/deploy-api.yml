@@ -1,0 +1,29 @@
+name: Deploy API to LWS
+
+on:
+  push:
+    branches:
+      - main  # Ou le nom de votre branche principale
+    paths:
+      - 'api/**'
+
+jobs:
+  deploy:
+    name: Deploy API
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v3
+
+      - name: 📂 Sync files to LWS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./api/
+          server-dir: ./api/  # Ajustez selon le chemin sur votre serveur LWS
+          exclude: |
+            **/.git*
+            **/node_modules/**
+            **/serviceAccountKey.json
