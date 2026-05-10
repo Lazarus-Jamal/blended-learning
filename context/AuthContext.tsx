@@ -2,8 +2,8 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut as firebaseSignOut, User as FirebaseUser } from 'firebase/auth';
 import { auth } from '../config/firebase';
 
-// Use 192.168.1.115 for physical devices, 10.0.2.2 for Android Emulator, localhost for iOS/Web
-const API_URL = 'http://192.168.1.115:3000/api'; 
+// URL de l'API en production
+const API_URL = 'https://www.blended-learning.salaamungroup.com/api'; 
 
 type UserRole = 'student' | 'teacher' | 'admin' | null;
 
@@ -53,10 +53,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (response.ok) {
         const data = await response.json();
+        console.log('✅ Réponse serveur (Session):', data);
         setUser(data.user);
       } else {
         const errorText = await response.text();
-        console.error('Session verification failed:', response.status, errorText);
+        console.error('❌ Erreur serveur (Session):', response.status, errorText);
         setUser(null);
       }
     } catch (e) {

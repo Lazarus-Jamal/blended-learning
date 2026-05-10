@@ -23,10 +23,13 @@ export default function LoginScreen() {
     setLoading(true);
     try {
       if (isLogin) {
+        console.log('Tentative de connexion pour:', email);
         await signIn(email, password);
+        console.log('✅ Connexion réussie');
       } else {
-        // Public registration is only for students now
+        console.log('Tentative d\'inscription:', email, name);
         await signUp(email, password, name, 'student');
+        console.log('✅ Inscription réussie');
         Alert.alert('Succès', 'Votre compte a été créé avec succès !');
       }
     } catch (error: any) {

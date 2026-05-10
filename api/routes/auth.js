@@ -3,6 +3,10 @@ const router = express.Router();
 const { auth, db } = require('../config/firebase-admin');
 
 // Register a new user
+router.get('/test', (req, res) => {
+  res.json({ status: 'online', message: 'API is working correctly', timestamp: new Date().toISOString() });
+});
+
 router.post('/register', async (req, res) => {
   const { email, password, name, role } = req.body;
 
